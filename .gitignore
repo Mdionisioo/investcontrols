@@ -1,0 +1,23 @@
+node_modules
+dist
+dev-dist
+coverage
+*.local
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/.temp
+supabase/.branches
+test-results
+playwright-report
+*.xlsx
+!tests/fixtures/*.xlsx
+.DS_Store
+
+# Saídas de testes E2E (contêm dados reais da carteira)
+tests/e2e/screenshots/
+tests/e2e/last-run.json
+
+# Pacote de entrega
+*.zip

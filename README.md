@@ -11,6 +11,7 @@ Substitui a planilha “Controlador de investimentos” e importa os dados dela.
 | Documento | Conteúdo |
 | --- | --- |
 | [docs/CONFIGURACAO.md](docs/CONFIGURACAO.md) | **Tutorial passo a passo**: Supabase, chaves das APIs, publicação na Vercel, primeiro uso |
+| [docs/COMO-USAR.md](docs/COMO-USAR.md) | **Guia de uso**: primeira vez, rotina mensal, dividendos, aportes e acompanhamento |
 | [docs/INSTALAR-IPHONE.md](docs/INSTALAR-IPHONE.md) | Instalar na tela de início do iPhone |
 | [docs/APIS.md](docs/APIS.md) | Fontes de dados, limites gratuitos e como trocar de fornecedor |
 | [docs/CUSTOS.md](docs/CUSTOS.md) | Estimativa de custos (R$ 0/mês nos planos gratuitos) |
