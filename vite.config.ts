@@ -4,7 +4,11 @@ import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { fileURLToPath, URL } from 'node:url';
 
+// Subpasta de publicação: '/' (Vercel/Netlify/domínio próprio) ou '/investcontrols/' (GitHub Pages)
+const base = (process.env.VITE_BASE_PATH ?? '/').replace(/\/?$/, '/');
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     tailwindcss(),
@@ -16,14 +20,14 @@ export default defineConfig({
       injectRegister: false,
       includeAssets: ['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'icons/*.png'],
       manifest: {
-        id: '/',
+        id: base,
         name: 'InvestControl — Investimentos',
         short_name: 'InvestControl',
         description: 'Gestão de investimentos pessoais: carteira, dividendos, aportes e rentabilidade.',
         lang: 'pt-BR',
         dir: 'ltr',
-        start_url: '/?source=pwa',
-        scope: '/',
+        start_url: `${base}?source=pwa`,
+        scope: base,
         display: 'standalone',
         display_override: ['standalone'],
         orientation: 'portrait',
@@ -31,13 +35,13 @@ export default defineConfig({
         theme_color: '#05080f',
         categories: ['finance', 'productivity'],
         icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: `${base}icons/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: `${base}icons/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: `${base}icons/maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
         shortcuts: [
-          { name: 'Registrar movimentação', url: '/movimentacoes?nova=1', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
-          { name: 'Aportes do mês', url: '/aportes', icons: [{ src: '/icons/icon-192.png', sizes: '192x192' }] },
+          { name: 'Registrar movimentação', url: `${base}movimentacoes?nova=1`, icons: [{ src: `${base}icons/icon-192.png`, sizes: '192x192' }] },
+          { name: 'Aportes do mês', url: `${base}aportes`, icons: [{ src: `${base}icons/icon-192.png`, sizes: '192x192' }] },
         ],
       },
       injectManifest: {

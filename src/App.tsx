@@ -10,6 +10,7 @@ import { ConfirmProvider } from './components/ui/dialog';
 import { AppShell } from './components/layout/AppShell';
 import { Spinner } from './components/ui/misc';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { ROUTER_BASENAME } from './lib/paths';
 
 const Login = lazy(() => import('./pages/auth/Login'));
 const Signup = lazy(() => import('./pages/auth/Signup'));
@@ -91,13 +92,13 @@ const router = createBrowserRouter([
       { path: '*', element: S(<NotFound />) },
     ],
   },
-]);
+], { basename: ROUTER_BASENAME });
 
 function MissingConfig() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col justify-center gap-3 p-6 text-fg">
       <h1 className="text-xl font-bold">Configuração pendente</h1>
-      <p className="text-sm text-muted">Defina <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> (ou <code>VITE_SUPABASE_ANON_KEY</code>) no arquivo <code>.env</code> ou nas variáveis da hospedagem e gere o build novamente. Veja docs/CONFIGURACAO.md.</p>
+      <p className="text-sm text-muted">Faltam as chaves do Supabase. No GitHub: <strong>Settings › Secrets and variables › Actions</strong>, crie <code>VITE_SUPABASE_URL</code> e <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> e rode de novo a ação “Publicar no GitHub Pages”. (Vercel/Netlify: variáveis de ambiente do projeto.) Veja docs/PUBLICAR-GITHUB-PAGES.md.</p>
     </div>
   );
 }

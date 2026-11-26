@@ -11,6 +11,7 @@ Substitui a planilha “Controlador de investimentos” e importa os dados dela.
 | Documento | Conteúdo |
 | --- | --- |
 | [docs/CONFIGURACAO.md](docs/CONFIGURACAO.md) | **Tutorial passo a passo**: Supabase, chaves das APIs, publicação na Vercel, primeiro uso |
+| [docs/PUBLICAR-GITHUB-PAGES.md](docs/PUBLICAR-GITHUB-PAGES.md) | **Publicar no GitHub Pages** (endereço mdionisioo.github.io/investcontrols) |
 | [docs/COMO-USAR.md](docs/COMO-USAR.md) | **Guia de uso**: primeira vez, rotina mensal, dividendos, aportes e acompanhamento |
 | [docs/INSTALAR-IPHONE.md](docs/INSTALAR-IPHONE.md) | Instalar na tela de início do iPhone |
 | [docs/APIS.md](docs/APIS.md) | Fontes de dados, limites gratuitos e como trocar de fornecedor |

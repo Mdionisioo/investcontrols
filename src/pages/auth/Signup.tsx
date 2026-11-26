@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { MailCheck } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { appPath, appUrl } from '@/lib/paths';
 import { errorMessage } from '@/lib/errors';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/input';
@@ -31,11 +32,11 @@ export default function Signup() {
     setLoading(true); setError(null);
     const { data, error } = await supabase.auth.signUp({
       email: email.trim(), password,
-      options: { data: { full_name: name.trim() }, emailRedirectTo: `${window.location.origin}/auth/callback` },
+      options: { data: { full_name: name.trim() }, emailRedirectTo: appUrl('auth/callback') },
     });
     setLoading(false);
     if (error) { setError(errorMessage(error)); return; }
-    if (data.session) window.location.href = '/'; // confirmação de e-mail desativada no projeto
+    if (data.session) window.location.href = appPath(); // confirmação de e-mail desativada no projeto
     else setSent(true);
   };
 
@@ -61,7 +62,7 @@ export default function Signup() {
         <Field label="Senha" hint="Mínimo de 8 caracteres, com letras e números.">{(id) => <Input id={id} type="password" autoComplete="new-password" required value={password} onChange={(e) => setPassword(e.target.value)} />}</Field>
         <Field label="Confirme a senha">{(id) => <Input id={id} type="password" autoComplete="new-password" required value={confirm} onChange={(e) => setConfirm(e.target.value)} />}</Field>
         <Button type="submit" className="w-full" loading={loading}>Criar conta</Button>
-        {googleEnabled && <GoogleButton onClick={() => supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${window.location.origin}/auth/callback` } })} />}
+        {googleEnabled && <GoogleButton onClick={() => supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: appUrl('auth/callback') } })} />}
         <p className="text-center text-[11px] text-muted">O InvestControl é uma ferramenta de controle pessoal. Não é recomendação de investimento.</p>
       </form>
     </AuthLayout>

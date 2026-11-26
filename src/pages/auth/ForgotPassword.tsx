@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
+import { appUrl } from '@/lib/paths';
 import { errorMessage } from '@/lib/errors';
 import { Button } from '@/components/ui/button';
 import { Field, Input } from '@/components/ui/input';
@@ -14,7 +15,7 @@ export default function ForgotPassword() {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/redefinir-senha` });
+    const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: appUrl('redefinir-senha') });
     setLoading(false);
     setMsg(error ? { tone: 'loss', text: errorMessage(error) } : { tone: 'gain', text: 'Se houver uma conta com este e-mail, você receberá um link para redefinir a senha.' });
   };

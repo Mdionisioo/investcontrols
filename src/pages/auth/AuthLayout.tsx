@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { appPath } from '@/lib/paths';
 
 export function AuthLayout({ title, subtitle, children, footer }: { title: string; subtitle?: ReactNode; children: ReactNode; footer?: ReactNode }) {
   return (
@@ -6,7 +7,7 @@ export function AuthLayout({ title, subtitle, children, footer }: { title: strin
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full bg-gradient-to-br from-brand-500/25 via-sky-500/10 to-transparent blur-3xl" aria-hidden />
       <div className="relative w-full max-w-sm py-10">
         <div className="mb-6 flex flex-col items-center text-center">
-          <img src="/favicon.svg" alt="" className="mb-4 h-14 w-14 rounded-2xl shadow-lg shadow-brand-900/30" />
+          <img src={appPath('favicon.svg')} alt="" className="mb-4 h-14 w-14 rounded-2xl shadow-lg shadow-brand-900/30" />
           <h1 className="text-2xl font-bold tracking-tight text-fg">{title}</h1>
           {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
         </div>

@@ -5,7 +5,7 @@ export async function registerServiceWorker() {
   if (!('serviceWorker' in navigator) || import.meta.env.DEV) return;
   try {
     const { Workbox } = await import('workbox-window');
-    const wb = new Workbox('/sw.js'); // script clássico (melhor compatibilidade com Safari/iOS)
+    const wb = new Workbox(`${import.meta.env.BASE_URL}sw.js`); // script clássico (melhor compatibilidade com Safari/iOS)
     let reloading = false;
     wb.addEventListener('controlling', (e) => {
       if (e.isUpdate && !reloading) {

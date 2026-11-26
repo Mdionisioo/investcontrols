@@ -153,6 +153,8 @@ Para ver as tarefas: `select jobname, schedule, active from cron.job;`
 
 ## Parte 3 — Publicar na internet (Vercel, gratuito, com HTTPS)
 
+> Prefere o **GitHub Pages**? Siga [PUBLICAR-GITHUB-PAGES.md](PUBLICAR-GITHUB-PAGES.md) no lugar desta parte.
+
 1. Crie um repositório **privado** no GitHub (https://github.com/new), por exemplo `investcontrol`.
 2. Envie o código (na pasta do projeto):
    ```bash

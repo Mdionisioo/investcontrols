@@ -1,0 +1,79 @@
+# Monta o InvestControl e publica no GitHub Pages a cada envio para a branch main.
+# Pré-requisitos (uma vez, no GitHub):
+#   1. Settings › Pages › Build and deployment › Source: "GitHub Actions"
+#   2. Settings › Secrets and variables › Actions › New repository secret:
+#        VITE_SUPABASE_URL              (ex.: https://SEU-ID.supabase.co)
+#        VITE_SUPABASE_PUBLISHABLE_KEY  (chave sb_publishable_... — nunca a secret/service_role)
+#      Opcionais: VITE_ENABLE_GOOGLE_LOGIN, VITE_VAPID_PUBLIC_KEY
+#   3. (Só se usar domínio próprio no Pages) Settings › Secrets and variables › Actions › Variables:
+#        BASE_PATH = /
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Conferir chaves do Supabase
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::warning title=Chaves do Supabase ausentes::Cadastre VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY em Settings › Secrets and variables › Actions. Até lá o site mostra 'Configuração pendente'."
+          fi
+
+      - name: Montar o app
+        env:
+          VITE_BASE_PATH: ${{ vars.BASE_PATH || format('/{0}/', github.event.repository.name) }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          VITE_ENABLE_GOOGLE_LOGIN: ${{ secrets.VITE_ENABLE_GOOGLE_LOGIN }}
+          VITE_VAPID_PUBLIC_KEY: ${{ secrets.VITE_VAPID_PUBLIC_KEY }}
+        run: npm run build
+
+      # O GitHub Pages não tem redirecionamento para apps de página única:
+      # o 404.html (cópia do index.html) faz links diretos (ex.: /auth/callback) abrirem o app.
+      - name: Preparar páginas para o GitHub Pages
+        run: |
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

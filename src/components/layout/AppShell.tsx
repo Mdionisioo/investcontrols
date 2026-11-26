@@ -12,11 +12,12 @@ import { cn } from '@/lib/utils';
 import { Menu } from '@/components/ui/menu';
 import { MORE_ICON, MORE_NAV, PRIMARY_NAV } from './nav';
 import { useOnline } from '@/lib/useOnline';
+import { appPath } from '@/lib/paths';
 
 function Logo({ className }: { className?: string }) {
   return (
     <Link to="/" className={cn('flex items-center gap-2', className)} aria-label="InvestControl — início">
-      <img src="/favicon.svg" alt="" className="h-8 w-8 rounded-[10px]" />
+      <img src={appPath('favicon.svg')} alt="" className="h-8 w-8 rounded-[10px]" />
       <span className="text-[15px] font-bold tracking-tight text-fg">Invest<span className="text-brand-600 dark:text-brand-400">Control</span></span>
     </Link>
   );
@@ -83,7 +84,7 @@ function TopActions() {
       <Menu trigger={<button className={cn(btn, 'hidden sm:inline-flex')} aria-label="Menu da conta"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-500/15 text-[11px] font-bold text-brand-700 dark:text-brand-300">{(user?.email ?? '?')[0].toUpperCase()}</span></button>}
         items={[
           { label: theme === 'system' ? 'Tema: automático' : isDark ? 'Tema claro' : 'Tema escuro', icon: isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />, onSelect: () => setTheme(isDark ? 'light' : 'dark') },
-          { label: 'Configurações', onSelect: () => { window.location.href = '/configuracoes'; } },
+          { label: 'Configurações', onSelect: () => { window.location.href = appPath('configuracoes'); } },
           'separator',
           { label: 'Sair', icon: <LogOut className="h-4 w-4" />, destructive: true, onSelect: () => void signOut() },
         ]} />
